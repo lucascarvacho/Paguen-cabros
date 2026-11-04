@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora para dividir la cuenta con propina | Paguen Cabros</title>
+  <meta name="description" content="Calculadora para dividir la cuenta con propina en pesos chilenos: en partes iguales o al detalle, según lo que consumió cada uno. Gratis y con ticket para enviar.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body class="page">
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="header__brand" href="index.html">
+        <img class="header__logo-img" src="img/logo-paguen-cabros.webp" alt="Paguen Cabros" width="504" height="192">
+      </a>
+      <button class="header__toggle" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú" hidden>
+        <img class="header__toggle-img" src="img/boton-hamburguesa.webp" alt="" width="96" height="96">
+      </button>
+      <nav class="nav" id="nav-principal" aria-label="Principal">
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="index.html">Inicio</a></li>
+          <li class="nav__item"><a class="nav__link nav__link--current" href="dividir.html" aria-current="page">Dividir</a></li>
+          <li class="nav__item"><a class="nav__link" href="repartir.html">Repartir</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="step-form">
+      <section class="hero">
+        <div class="hero__body">
+          <a class="hero__back btn btn--ghost" href="/">Atrás</a>
+          <h1 class="hero__title">Dividir la cuenta con propina</h1>
+          <p class="hero__text">Divide en partes iguales o según lo que consumió cada persona, con la propina incluida y en pesos chilenos.</p>
+          <p class="hero__note">Tus cálculos se hacen en tu dispositivo y no se envían a ningún servidor.</p>
+        </div>
+        <figure class="hero__media"><img class="hero__img" src="img/dividir-explicacion.webp" alt="Gato guiñando un ojo que corta una cuenta de $10 con una espada" width="960" height="735" decoding="async"></figure>
+      </section>
+
+      <section class="options" id="options" aria-label="Formas de dividir la cuenta">
+
+        <article class="card" id="card-todos">
+          <div id="todos-intro">
+            <img class="card__img" src="img/dividir-todos-igual.webp" alt="Un conejo, un gato y un ajolote parados juntos, todos por igual" width="960" height="672" loading="lazy" decoding="async">
+            <h2 class="card__title">Todos igual</h2>
+            <p class="card__text">Divide el total, con propina, en partes iguales entre todos, sin importar quién consumió qué.</p>
+            <button class="btn btn--primary btn--wide" type="button" id="btn-abrir">Todos igual</button>
+          </div>
+
+          <form class="form" id="form-todos" hidden novalidate>
+            <h2 class="form__title form__field--wide">Dividir en partes iguales</h2>
+
+            <div class="form__field field">
+              <label class="field__label" for="lugar">¿De qué lugar es la cuenta?</label>
+              <input class="field__input" id="lugar" type="text" maxlength="60" autocomplete="off">
+            </div>
+
+            <div class="form__field field">
+              <label class="field__label" for="monto">¿Cuál es el monto de la cuenta?</label>
+              <input class="field__input" id="monto" type="number" inputmode="numeric" min="1" step="1" placeholder="$" required>
+              <span class="field__hint">Sin incluir la propina.</span>
+            </div>
+
+            <div class="form__field field">
+              <label class="field__label" for="propina">¿Cuál es el porcentaje de la propina?</label>
+              <input class="field__input" id="propina" type="number" inputmode="decimal" min="0" max="100" step="1" value="10">
+            </div>
+
+            <div class="form__field field">
+              <label class="field__label" for="personas">¿Cuántos son?</label>
+              <div class="stepper">
+                <button class="stepper__btn btn" type="button" data-step="-1" aria-label="Quitar una persona">−</button>
+                <input class="field__input stepper__input" id="personas" type="number" inputmode="numeric" min="2" max="50" value="2">
+                <button class="stepper__btn btn" type="button" data-step="1" aria-label="Agregar una persona">+</button>
+              </div>
+            </div>
+
+            <div class="form__field field">
+              <label class="field__label" for="fecha">Fecha <span class="field__opt">(opcional)</span></label>
+              <input class="field__input" id="fecha" type="date">
+            </div>
+
+            <div class="form__field field">
+              <label class="field__label" for="pagador">¿Quién paga? <span class="field__opt">(opcional)</span></label>
+              <input class="field__input" id="pagador" type="text" maxlength="40" autocomplete="off">
+            </div>
+
+            <div class="form__field form__field--wide field">
+              <label class="field__label" for="banco">Datos para transferir <span class="field__opt">(opcional)</span></label>
+              <textarea class="field__input field__input--area" id="banco" rows="3" maxlength="300"></textarea>
+              <span class="field__hint">No se guardan: solo aparecen en tu ticket.</span>
+            </div>
+
+            <p class="form__error form__field--wide" id="form-error" role="alert"></p>
+
+            <div class="form__actions form__field--wide">
+              <button class="btn btn--primary" type="submit">Todos igual</button>
+              <button class="btn btn--ghost" type="button" id="btn-cancelar-form">Cancelar</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card" id="card-detalle">
+          <div id="detalle-intro">
+            <img class="card__img" src="img/dividir-al-detalle.webp" alt="Gato con lentes que revisa una boleta con el ceño fruncido" width="960" height="672" loading="lazy" decoding="async">
+            <h2 class="card__title">Dividir al detalle</h2>
+            <p class="card__text">Calcula cuánto paga cada persona según lo que consumió, con propina incluida.</p>
+            <button class="btn btn--primary btn--wide" type="button" id="btn-abrir-d">Al detalle</button>
+          </div>
+
+          <form class="form" id="form-detalle" hidden novalidate>
+            <h2 class="form__title form__field--wide">Dividir al detalle</h2>
+            <div class="form__field field">
+              <label class="field__label" for="d-lugar">¿De qué lugar es la cuenta?</label>
+              <input class="field__input" id="d-lugar" type="text" maxlength="60" autocomplete="off">
+            </div>
+            <div class="form__field field">
+              <label class="field__label" for="d-propina">¿Cuál es el porcentaje de la propina?</label>
+              <input class="field__input" id="d-propina" type="number" inputmode="decimal" min="0" max="100" step="1" value="10">
+            </div>
+            <div class="form__field--wide" id="people"></div>
+            <button class="btn btn--ghost form__field--wide" type="button" id="btn-agregar">+ Amigo</button>
+            <section class="shared form__field--wide" aria-labelledby="shared-title">
+              <h3 class="shared__title" id="shared-title">Ítems compartidos</h3>
+              <p class="shared__hint">Para lo que se pidió para compartir (papas fritas, una botella, una pizza). Marca quiénes lo comparten y el monto se divide entre ellos.</p>
+              <ul class="shared__list" id="shared-list"></ul>
+              <button class="btn btn--ghost" type="button" id="btn-compartido">+ Ítem compartido</button>
+            </section>
+            <dl class="totals form__field--wide">
+              <div class="totals__row"><dt>Total, sin propina</dt><dd id="d-sum"></dd></div>
+              <div class="totals__row totals__row--main"><dt>Total + propina</dt><dd id="d-sum-tip"></dd></div>
+            </dl>
+            <p class="form__error form__field--wide" id="d-error" role="alert"></p>
+            <div class="form__actions form__field--wide">
+              <button class="btn btn--primary" type="submit">Dividir</button>
+              <button class="btn btn--ghost" type="button" id="btn-cancelar-d">Cancelar</button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <aside class="ad ad--inline" aria-label="Publicidad">Espacio publicitario</aside>
+
+      <section class="info">
+        <h2 class="info__title">Cómo dividir una cuenta con propina</h2>
+        <p class="info__text">Dividir la cuenta del restaurante es simple cuando todos consumieron parecido, y se complica cuando alguien pidió más. Esta calculadora resuelve los dos casos, en pesos chilenos y con la propina incluida.</p>
+        <h3 class="info__subtitle">Dividir en partes iguales</h3>
+        <p class="info__text">Se suma la propina al total y se divide por la cantidad de personas. Por ejemplo, una cuenta de $30.000 con 10% de propina suma $33.000; entre 4 personas, cada una paga $8.250. Con la opción «Todos igual» solo ingresas el monto, el porcentaje de propina y cuántos son.</p>
+        <h3 class="info__subtitle">Dividir al detalle</h3>
+        <p class="info__text">Si cada uno pidió cosas distintas, conviene que pague lo suyo. En «Al detalle» anotas los ítems de cada persona con su precio y cantidad, y la calculadora suma el total de cada una con la propina. Por ejemplo, $13.800 en consumo con 10% de propina son $15.180. Si piden algo para compartir, como unas papas fritas, lo anotas en «Ítems compartidos» y marcas quiénes lo comparten: el monto se divide solo entre ellos.</p>
+        <h3 class="info__subtitle">¿Cuánto es la propina en Chile?</h3>
+        <p class="info__text">En restaurantes, bares y cafeterías la ley obliga al local a sugerir un 10% en la cuenta, pero la propina siempre es voluntaria: puedes dejar más, menos o nada. Por eso puedes cambiar el porcentaje en la calculadora o dejarlo en 0. Más detalles en la guía <a href="propina-en-chile.html">¿Cuánto es la propina en Chile?</a></p>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 class="faq__title" id="faq-title">Preguntas frecuentes</h2>
+        <details class="faq__item">
+          <summary class="faq__question">¿Cómo dividir la cuenta si alguien pidió más que el resto?</summary>
+          <p class="faq__answer">Usa «Al detalle»: cada persona anota lo que consumió y paga solo eso, con su parte de la propina.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question">¿Cómo divido algo que pedimos para compartir?</summary>
+          <p class="faq__answer">En «Al detalle», usa «+ Ítem compartido»: ingresa el precio y marca quiénes lo comparten. El monto se divide en partes iguales entre los marcados, y cada uno paga además la propina de su parte.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question">¿Qué pasa si la cuenta no se divide exacta?</summary>
+          <p class="faq__answer">En «Todos igual» los montos se redondean hacia arriba al peso, así que el ticket puede sumar un poco más que la cuenta. Si ocurre, el ticket indica cuánto sobra.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question">¿Cómo sé a quién transferirle?</summary>
+          <p class="faq__answer">Puedes indicar quién pagó la cuenta y, si quieres, sus datos bancarios. El ticket muestra cuánto debe transferir cada persona.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question">¿Puedo usarlo desde el celular?</summary>
+          <p class="faq__answer">Sí, está pensado para usarse primero en el celular, sin instalar nada.</p>
+        </details>
+      </section>
+    </div>
+
+    <!-- PASO 2: ticket -->
+    <div class="ticket-screen" id="ticket-screen" hidden>
+      <article class="ticket" aria-labelledby="ticket-title">
+        <h2 class="ticket__title" id="ticket-title" tabindex="-1"></h2>
+        <p class="ticket__line" id="t-lugar">En <strong data-f="lugar"></strong></p>
+        <p class="ticket__line" id="t-fecha">El día <span data-f="fecha"></span></p>
+        <dl class="ticket__rows">
+          <div class="ticket__row"><dt>Cuenta</dt><dd data-f="monto"></dd></div>
+          <div class="ticket__row" id="t-propina"><dt>Propina (<span data-f="pct"></span>%)</dt><dd data-f="propina"></dd></div>
+          <div class="ticket__row ticket__row--total"><dt>Total</dt><dd data-f="total"></dd></div>
+          <div class="ticket__row"><dt>Fueron</dt><dd data-f="n"></dd></div>
+        </dl>
+        <p class="ticket__each">Cada participante debe pagar <strong class="ticket__amount" data-f="cada"></strong></p>
+        <p class="ticket__note" id="t-nota" hidden></p>
+        <div class="ticket__payer" id="t-pagador" hidden>
+          <p class="ticket__line" data-f="paga-label"></p>
+          <pre class="ticket__bank" data-f="banco"></pre>
+        </div>
+      </article>
+
+      <div class="ticket-screen__actions">
+        <button class="btn btn--primary" type="button" id="btn-descargar">Descargar PDF</button>
+        <button class="btn btn--primary" type="button" id="btn-compartir">Compartir</button>
+        <button class="btn btn--ghost" type="button" id="btn-volver">Cancelar</button>
+      </div>
+
+      <aside class="ad ad--inline" aria-label="Publicidad">Espacio publicitario</aside>
+    </div>
+
+    <!-- PASO 2 (al detalle): quién paga -->
+    <div class="ticket-screen" id="payer-screen" hidden>
+      <article class="card card--narrow">
+        <h2 class="card__title">Dividir al detalle</h2>
+        <div class="stack">
+          <div class="field">
+            <label class="field__label" for="payer-select">¿Quién paga la cuenta? <span class="field__opt">(opcional)</span></label>
+            <select class="field__input" id="payer-select"></select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="payer-bank">Agregar datos de cuenta <span class="field__opt">(opcional)</span></label>
+            <textarea class="field__input field__input--area" id="payer-bank" rows="3" maxlength="300"></textarea>
+            <span class="field__hint">No se guardan: solo aparecen en tu ticket.</span>
+          </div>
+          <div class="form__actions">
+            <button class="btn btn--primary" type="button" id="btn-continuar">Continuar</button>
+            <button class="btn btn--ghost" type="button" id="btn-payer-cancel">Cancelar</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- PASO 3 (al detalle): ticket -->
+    <div class="ticket-screen" id="detail-screen" hidden>
+      <article class="ticket" id="detail-ticket" aria-label="Ticket de la cuenta"></article>
+      <div class="ticket-screen__actions">
+        <button class="btn btn--primary" type="button" id="d-print">Descargar PDF</button>
+        <button class="btn btn--primary" type="button" id="d-share">Compartir</button>
+        <button class="btn btn--ghost" type="button" id="d-back">Cancelar</button>
+      </div>
+      <aside class="ad ad--inline" aria-label="Publicidad">Espacio publicitario</aside>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <img class="footer__logo-img" src="img/logo-paguen-cabros.webp" alt="Paguen Cabros" width="504" height="192" loading="lazy">
+      <a class="footer__link" href="privacidad.html">Política de privacidad</a>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript">Necesitas activar JavaScript para usar la calculadora.</p></noscript>
+  <script src="js/store.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/ticket-img.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/detalle.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>

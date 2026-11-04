@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora para dividir cuentas y repartir gastos (Chile) | Paguen Cabros</title>
+  <meta name="description" content="Calculadora para dividir la cuenta con propina y repartir los gastos de un viaje entre amigos, en pesos chilenos. Gratis, con ticket para enviar y sin registro.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body class="page">
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="header__brand" href="index.html">
+        <img class="header__logo-img" src="img/logo-paguen-cabros.webp" alt="Paguen Cabros" width="504" height="192">
+      </a>
+      <button class="header__toggle" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú" hidden>
+        <img class="header__toggle-img" src="img/boton-hamburguesa.webp" alt="" width="96" height="96">
+      </button>
+      <nav class="nav" id="nav-principal" aria-label="Principal">
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link nav__link--current" href="index.html" aria-current="page">Inicio</a></li>
+          <li class="nav__item"><a class="nav__link" href="dividir.html">Dividir</a></li>
+          <li class="nav__item"><a class="nav__link" href="repartir.html">Repartir</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+      <section class="hero">
+        <div class="hero__body">
+          <h1 class="hero__title">Divide tus cuentas y gastos con tus amigos</h1>
+          <p class="hero__text">Divide la cuenta con propina o reparte los gastos de un viaje, y obtén un ticket para enviar a tus amigos. Elige qué necesitas.</p>
+          <p class="hero__note">Tus cálculos se hacen en tu dispositivo y no se envían a ningún servidor.</p>
+        </div>
+        <figure class="hero__media"><img class="hero__img" src="img/inicio-explicacion.webp" alt="Gato blanco sobre fondo verde con billetes y una división de cuentas" width="864" height="960" decoding="async"></figure>
+      </section>
+
+      <section class="options" aria-label="¿Qué quieres hacer?">
+        <article class="card">
+          <img class="card__img" src="img/inicio-dividir-cuenta.webp" alt="Un ajolote, un gato y un conejo comparten una pizza" width="960" height="672" loading="lazy" decoding="async">
+          <h2 class="card__title">Dividir cuenta</h2>
+          <p class="card__text">Divide la cuenta en partes iguales o calcula lo que consumió cada persona, con propina.</p>
+          <a class="btn btn--primary btn--wide" href="dividir.html">Dividir</a>
+        </article>
+        <article class="card">
+          <img class="card__img" src="img/inicio-repartir-gastos.webp" alt="Gato rodeado de boletas de luz, gas y agua con una calculadora" width="960" height="672" loading="lazy" decoding="async">
+          <h2 class="card__title">Repartir gastos</h2>
+          <p class="card__text">Reparte los gastos de un viaje, asado o arriendo y descubre quién le debe a quién.</p>
+          <a class="btn btn--primary btn--wide" href="repartir.html">Repartir</a>
+        </article>
+      </section>
+
+      <aside class="ad ad--inline" aria-label="Publicidad">Espacio publicitario</aside>
+
+      <section class="info">
+        <h2 class="info__title">Divide cuentas con propina y reparte gastos entre amigos</h2>
+        <p class="info__text">Paguen Cabros es una calculadora gratuita para resolver lo que siempre queda pendiente después de un asado, una junta o una salida: cuánto paga cada uno. Divide la cuenta con la propina incluida, reparte los gastos de un viaje y te entrega un ticket para enviar a tus amigos. Funciona en el celular y en el computador, en pesos chilenos y sin necesidad de crear una cuenta.</p>
+        <h3 class="info__subtitle">Dividir cuenta</h3>
+        <p class="info__text">Úsala cuando salieron a comer o a tomar algo. Puedes dividir el total en partes iguales o calcular lo que consumió cada persona, con la propina incluida, y obtener un ticket para enviar a tus amigos.</p>
+        <h3 class="info__subtitle">Repartir gastos</h3>
+        <p class="info__text">Úsala cuando varias personas pagaron cosas distintas, como en un viaje, un asado, un camping o un arriendo compartido. Te muestra cuánto le correspondía gastar a cada uno y quién le debe a quién para quedar a mano.</p>
+        <h3 class="info__subtitle">Guías</h3>
+        <p class="info__text"><a href="propina-en-chile.html">¿Cuánto es la propina en Chile?</a> Qué dice la normativa y cómo calcularla.</p>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 class="faq__title" id="faq-title">Preguntas frecuentes</h2>
+        <details class="faq__item">
+          <summary class="faq__question">¿Paguen Cabros es gratis?</summary>
+          <p class="faq__answer">Sí, es gratis y no necesitas crear una cuenta. Si quieres apoyar el proyecto, puedes hacer un aporte voluntario en Ko-fi.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question">¿Guardan mis datos?</summary>
+          <p class="faq__answer">Los cálculos se hacen en tu dispositivo. Para que no pierdas tu avance, el último cálculo se guarda en tu navegador por hasta 7 días y puedes borrarlo con el botón Cancelar. Los datos bancarios no se guardan. Más detalles en la <a href="privacidad.html">política de privacidad</a>.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question">¿Cómo envío el resultado a mis amigos?</summary>
+          <p class="faq__answer">Al terminar cada cálculo se genera un ticket que puedes descargar en PDF y enviar por el medio que prefieras.</p>
+        </details>
+      </section>
+
+      <section class="donate" aria-labelledby="donate-title">
+        <figure class="donate__media"><img class="donate__img" src="img/inicio-donaciones.webp" alt="Gato blanco abrazando dos donuts con la palabra donaciones" width="960" height="672" loading="lazy" decoding="async"></figure>
+        <div class="donate__body">
+          <h2 class="donate__title" id="donate-title">¿Quieres hacer una donación?</h2>
+          <p class="donate__text">Paguen Cabros es gratis y sin registro. Si te sirvió, puedes apoyarnos con un aporte voluntario en Ko-fi.</p>
+          <a class="btn btn--primary btn--wide" href="https://ko-fi.com/paguencabros" target="_blank" rel="noopener noreferrer">Donar</a>
+        </div>
+      </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <img class="footer__logo-img" src="img/logo-paguen-cabros.webp" alt="Paguen Cabros" width="504" height="192" loading="lazy">
+      <a class="footer__link" href="privacidad.html">Política de privacidad</a>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript">Necesitas activar JavaScript para usar la calculadora.</p></noscript>
+  <script src="js/nav.js"></script>
+</body>
+</html>

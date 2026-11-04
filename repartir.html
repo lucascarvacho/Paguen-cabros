@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repartir gastos compartidos: quién le debe a quién | Paguen Cabros</title>
+  <meta name="description" content="Reparte los gastos de un viaje, asado o arriendo entre amigos y descubre quién le debe a quién. Gratis y sin registro.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body class="page">
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="header__brand" href="index.html">
+        <img class="header__logo-img" src="img/logo-paguen-cabros.webp" alt="Paguen Cabros" width="504" height="192">
+      </a>
+      <button class="header__toggle" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú" hidden>
+        <img class="header__toggle-img" src="img/boton-hamburguesa.webp" alt="" width="96" height="96">
+      </button>
+      <nav class="nav" id="nav-principal" aria-label="Principal">
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="index.html">Inicio</a></li>
+          <li class="nav__item"><a class="nav__link" href="dividir.html">Dividir</a></li>
+          <li class="nav__item"><a class="nav__link nav__link--current" href="repartir.html" aria-current="page">Repartir</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="step-form">
+      <section class="hero">
+        <div class="hero__body">
+          <a class="hero__back btn btn--ghost" href="/">Atrás</a>
+          <h1 class="hero__title">Repartir gastos compartidos: quién le debe a quién</h1>
+          <p class="hero__text">Anota quién pagó qué en un viaje, asado o arriendo y Paguen Cabros calcula quién le debe a quién, en pesos chilenos.</p>
+          <p class="hero__note">Tus cálculos se hacen en tu dispositivo y no se envían a ningún servidor.</p>
+        </div>
+        <figure class="hero__media"><img class="hero__img" src="img/repartir-explicacion.webp" alt="Un conejo, un gato y un ajolote reparten el dinero de una cuenta de internet" width="960" height="557" decoding="async"></figure>
+      </section>
+
+      <section class="options options--single" id="options" aria-label="Repartir gastos">
+
+        <article class="card card--wide" id="card-repartir">
+          <div class="card__intro" id="repartir-intro">
+            <img class="card__img" src="img/repartir-gastos.webp" alt="Gato frente a un computador con una planilla de gastos" width="960" height="672" loading="lazy" decoding="async">
+            <h2 class="card__title">Repartir gastos</h2>
+            <p class="card__text">Anota quién pagó qué en un viaje, asado o arriendo y descubre quién le debe a quién.</p>
+            <button class="btn btn--primary btn--wide" type="button" id="btn-abrir-r">Repartir</button>
+          </div>
+
+          <form class="form" id="form-repartir" hidden novalidate>
+            <h2 class="form__title form__field--wide">Repartir gastos</h2>
+            <div class="form__field form__field--wide field">
+              <label class="field__label" for="r-nombre">¿Qué están repartiendo?</label>
+              <input class="field__input" id="r-nombre" type="text" maxlength="60" placeholder="Ej: Salida camping" autocomplete="off">
+            </div>
+            <div class="form__field--wide" id="r-people"></div>
+            <button class="btn btn--ghost form__field--wide" type="button" id="btn-amigo">+ Amigo</button>
+            <section class="shared form__field--wide" aria-labelledby="r-shared-title">
+              <h3 class="shared__title" id="r-shared-title">Ítems compartidos</h3>
+              <p class="shared__hint">Para un gasto que no fue para todos: indica quién lo pagó y marca quiénes lo comparten. El monto se divide entre ellos.</p>
+              <ul class="shared__list" id="r-shared-list"></ul>
+              <button class="btn btn--ghost" type="button" id="btn-r-compartido">+ Ítem compartido</button>
+            </section>
+            <dl class="totals form__field--wide">
+              <div class="totals__row"><dt>Total gastado</dt><dd id="r-total"></dd></div>
+              <div class="totals__row totals__row--main"><dt>Cada uno debería gastar</dt><dd id="r-each"></dd></div>
+            </dl>
+            <p class="form__error form__field--wide" id="r-error" role="alert"></p>
+            <div class="form__actions form__field--wide">
+              <button class="btn btn--primary" type="submit">Repartir</button>
+              <button class="btn btn--ghost" type="button" id="btn-cancelar-r">Cancelar</button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <aside class="ad ad--inline" aria-label="Publicidad">Espacio publicitario</aside>
+
+      <section class="info">
+        <h2 class="info__title">Cómo repartir gastos entre amigos</h2>
+        <p class="info__text">Cuando varias personas pagan cosas distintas, como en un viaje, un asado o un arriendo compartido, la pregunta es quién le debe a quién. Paguen Cabros lo calcula por ti, en pesos chilenos.</p>
+        <h3 class="info__subtitle">Cómo funciona</h3>
+        <ol class="info__list">
+          <li>Anota qué están repartiendo y agrega a cada amigo con «+ Amigo».</li>
+          <li>Ingresa lo que pagó cada uno: ítem, precio y cantidad.</li>
+          <li>Si un gasto fue solo para algunos, agrégalo en «Ítems compartidos»: indica quién pagó y marca quiénes lo comparten.</li>
+          <li>Pulsa «Repartir»: se suma el total, se calcula la parte de cada uno y se indica quién debe pagar y a quién.</li>
+        </ol>
+        <h3 class="info__subtitle">Un ejemplo</h3>
+        <p class="info__text">En una salida de camping se gastaron $55.400 entre 3 amigos, así que a cada uno le corresponden unos $18.467. Quien puso $10.800 debe aportar cerca de $7.667 a quienes pagaron de más. El ticket indica cuánto transferir y a quién, con pocas transferencias.</p>
+        <h3 class="info__subtitle">Para qué sirve</h3>
+        <ul class="info__list">
+          <li>Viajes y vacaciones con amigos o familia.</li>
+          <li>Asados, juntas y celebraciones.</li>
+          <li>Cuentas de luz, agua, gas e internet en un arriendo compartido.</li>
+          <li>Regalos grupales.</li>
+        </ul>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 class="faq__title" id="faq-title">Preguntas frecuentes</h2>
+        <details class="faq__item">
+          <summary class="faq__question">¿Cómo saber quién le debe a quién?</summary>
+          <p class="faq__answer">Cada amigo anota lo que pagó. La calculadora suma todo, divide en partes iguales y compara: quien puso más recibe dinero y quien puso menos paga la diferencia.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question">¿Qué pasa si alguien no gastó nada?</summary>
+          <p class="faq__answer">Igual cuenta como participante: agrégalo sin ítems y se le calculará su parte.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question">¿El reparto siempre es entre todos?</summary>
+          <p class="faq__answer">Por defecto sí: cada gasto se reparte en partes iguales entre todos los amigos agregados. Si un gasto fue solo para algunos, agrégalo en «Ítems compartidos»: indica quién pagó y marca quiénes lo comparten; el monto se divide solo entre ellos.</p>
+        </details>
+      </section>
+    </div>
+
+    <!-- Repartir gastos: ticket -->
+    <div class="ticket-screen" id="repartir-screen" hidden>
+      <article class="ticket" id="repartir-ticket" aria-label="Ticket del reparto de gastos"></article>
+      <div class="ticket-screen__actions">
+        <button class="btn btn--primary" type="button" id="r-print">Descargar PDF</button>
+        <button class="btn btn--primary" type="button" id="r-share">Compartir</button>
+        <button class="btn btn--ghost" type="button" id="r-back">Cancelar</button>
+      </div>
+      <aside class="ad ad--inline" aria-label="Publicidad">Espacio publicitario</aside>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <img class="footer__logo-img" src="img/logo-paguen-cabros.webp" alt="Paguen Cabros" width="504" height="192" loading="lazy">
+      <a class="footer__link" href="privacidad.html">Política de privacidad</a>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript">Necesitas activar JavaScript para usar la calculadora.</p></noscript>
+  <script src="js/store.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/ticket-img.js"></script>
+  <script src="js/repartir.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>
